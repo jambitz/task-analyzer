@@ -7,7 +7,8 @@ agent returns a structured review:
 - **Open Questions** — ambiguities blocking execution.
 - **Risks** — technical, operational, dependency, or compliance risks.
 - **Next Steps** — concrete, prioritized actions.
-- **Confidence** — `low` | `medium` | `high`, plus execution `meta`.
+- **Confidence** — `low` | `medium` | `high`. 
+- plus execution `meta`.
 
 It runs **with zero credentials** out of the box using a deterministic `MockProvider`, and can
 optionally call a real LLM (Gemini / OpenRouter) with a strict timeout and
