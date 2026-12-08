@@ -13,6 +13,10 @@ It runs **with zero credentials** out of the box using a deterministic `MockProv
 optionally call a real LLM (Gemini / OpenRouter) with a strict timeout and
 schema validation.
 
+**Live Demo:** https://task-analyzer-ai.vercel.app
+
+> **Note:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The first request after an idle period may take ~50–60 seconds while the server wakes up. You can test the full workflow without an API key by selecting **Mock** mode.
+
 ## Monorepo Layout
 
 ```text

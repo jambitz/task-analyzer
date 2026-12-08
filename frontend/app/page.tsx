@@ -6,7 +6,7 @@ export default function HomePage() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-grid mask-fade-b" />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.30),transparent_62%)] blur-3xl animate-glow-drift"
+        className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.30),transparent_62%)] blur-3xl"
       />
       <div
         aria-hidden
