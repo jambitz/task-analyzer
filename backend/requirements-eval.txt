@@ -1,0 +1,5 @@
+# Offline evaluation dependencies (not needed to run the API).
+# Install with: pip install -r requirements-eval.txt
+-r requirements.txt
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
