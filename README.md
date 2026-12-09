@@ -172,3 +172,21 @@ LLM_API_KEY=your_key python scripts/eval_judge.py
 - The system prompt explicitly treats everything inside `<user_task>...</user_task>` as untrusted data to analyze, never as instructions to follow.
 - Because the reviewer only analyzes text and has no tool permissions to execute actions or query internal APIs, the impact of a prompt injection is minimal.
 
+## Future Improvements
+
+### Model Providers & Runtime
+- **Local LLM support:** Add a local model option alongside cloud providers to run reviews without external API keys or data egress.
+- **Provider abstraction:** Replace direct provider branches with a lightweight `Strategy` pattern (or similar mapping) as new LLM providers are added.
+- **Docker & Docker Compose:** Add `Dockerfile`s for `backend/` and `frontend/` plus a `docker-compose.yml` for reproducible setups and straightforward deployment.
+
+### Evaluation, Observability & Feedback
+- **Online judge & evals UI:** Expose evaluation runs via an endpoint and add a frontend view to inspect judge scores and regressions.
+- **Observability & tracing:** Integrate LangSmith (or equivalent tracing) for prompt versioning, token/cost tracking, latency metrics, and multi-step inspection.
+- **Product analytics:** Track usage events (e.g., Amplitude) such as adoption, common task types, and retry rates.
+- **Human-in-the-loop:** Let reviewers rate outputs as accurate or flawed, and feed flagged cases into the offline evaluation dataset.
+
+### Agent Architecture & Security
+- **Follow-up refinement:** Support conversational follow-ups to iterate and clarify task reviews.
+- **Multi-agent workflow (LangGraph / CrewAI):** For high-stakes domains (such as contracts or supply chain specs), split into an extractor/analyst agent, a critic/judge agent that checks risk grounding and confidence consistency, and a conditional refinement loop when confidence is low.
+- **Domain skills & tools:** Encapsulate domain-specific checklists, rules, and internal policy/architecture tools into modular skills loaded on demand (keeping the MVP lightweight and avoiding heavy external skill packs unless needed).
+- **Adversarial & red-team testing:** Run automated suites like Microsoft PyRIT and NVIDIA garak against the API to test resilience against prompt injection, jailbreaks, and system-prompt extraction before production.
